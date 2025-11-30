@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiyar Jamet - Media Sosial Sederhana</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌟 Tiyar Jamet</h1>
+            <p>Terhubung dengan teman, Pacar, dan keluarga</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Login Section -->
+            <div class="login-section active" id="loginSection">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" placeholder="Masukkan username Anda">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Masukkan password">
+                </div>
+                <button class="btn btn-primary" onclick="login()">Masuk</button>
+                <p style="text-align: center; margin-top: 15px; color: #888;">Gunakan username apapun untuk masuk</p>
+            </div>
+
+            <!-- App Section -->
+            <div class="app-section" id="appSection">
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="showTab('home')">🏠 Beranda</button>
+                    <button class="nav-tab" onclick="showTab('profile')">👤 Profil</button>
+                </div>
+
+                <!-- Home Tab -->
+                <div id="homeTab">
+                    <div class="post-form">
+                        <textarea id="postContent" rows="3" placeholder="Apa yang Anda pikirkan?"></textarea>
+                        <input type="file" id="postImage" accept="image/*" style="display: none;" onchange="previewImage()">
+                        <label for="postImage" class="file-input-label">📷 Tambah Foto</label>
+                        <div id="imagePreview" class="image-preview" style="display: none;">
+                            <img id="previewImg" src="" alt="Preview">
+                            <button class="remove-image" onclick="removeImage()">×</button>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top: 10px;" onclick="createPost()">📤 Posting</button>
+                    </div>
+
+                    <div class="posts-container" id="postsContainer">
+                        <!-- Posts will be added here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Profile Tab -->
+                <div id="profileTab" style="display: none;">
+                    <div class="user-info">
+                        <div class="user-avatar-large" id="profileAvatar">U</div>
+                        <h2 id="profileUsername">Username</h2>
+                        <p style="color: #888; margin-top: 5px;">Halo! Saya pengguna Tiyar Jamet 👋</p>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <div class="number" id="postCount">0</div>
+                                <div class="label">Postingan</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="number">150</div>
+                                <div class="label">Pengikut</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="number">200</div>
+                                <div class="label">Mengikuti</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="logout()">🚪 Keluar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="style.js"></script>
+</body>
+</html>
